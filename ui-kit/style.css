@@ -1,0 +1,53 @@
+/* 1. Variables del sistema: modificar aquí la identidad visual. */
+:root {
+  --primary: #174e80;
+  --secondary: #f4aa92;
+  --success: #146347;
+  --warning: #875500;
+  --danger: #a82d40;
+  --surface: #fff;
+  --background: #edf3f8;
+  --ink: #172d43;
+  --muted: #465c70;
+  --border: #c2d1df;
+  --radius: .8rem;
+  --shadow: 0 4px 15px rgb(23 45 67 / 9%);
+  --font: system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font); background: var(--background); color: var(--ink); line-height: 1.6; }
+.shell { width: min(1080px, 92%); margin-inline: auto; }
+.masthead { background: var(--primary); color: var(--surface); padding: 2rem 0 1.4rem; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; }
+h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; margin: .5rem 0; }
+h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+nav, .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+nav a { color: var(--surface); padding: .3rem .5rem; }
+main { padding-block: 1.5rem; display: grid; gap: 1rem; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: clamp(1rem, 3vw, 1.8rem); }
+.panel > p, .note { color: var(--muted); }
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .8rem; font-weight: 600; }
+.swatch { display: block; height: 3.5rem; border-radius: .5rem; margin-bottom: .35rem; border: 1px solid var(--border); }
+.primary { background: var(--primary); } .secondary { background: var(--secondary); } .success { background: var(--success); } .warning { background: var(--warning); } .danger { background: var(--danger); }
+/* 2. Componentes y estados de interacción. */
+.btn { font: inherit; font-weight: 650; padding: .65rem 1rem; border: 1px solid transparent; border-radius: .45rem; cursor: pointer; transition: filter .15s; }
+.btn-primary { background: var(--primary); color: var(--surface); }
+.btn-secondary { background: var(--secondary); color: var(--ink); }
+.btn-danger { background: var(--danger); color: var(--surface); }
+.btn:hover { filter: brightness(.88); }
+:where(a, button, input, select):focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+nav a:focus-visible { outline-color: var(--secondary); }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1rem; }
+label { display: block; font-weight: 600; margin-bottom: .3rem; }
+.field { width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--border); padding: .65rem; border-radius: .45rem; }
+.field:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--border); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.animal-card { min-width: 0; padding: 1rem; border: 1px solid var(--border); border-top: 4px solid var(--primary); border-radius: var(--radius); box-shadow: var(--shadow); }
+.card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; font-size: .85rem; color: var(--muted); }
+.animal-card h3 { margin-bottom: .2rem; }
+.badge { display: inline-block; border-radius: 1rem; padding: .2rem .65rem; font-size: .85rem; font-weight: 650; color: var(--surface); }
+.badge-high { background: var(--danger); } .badge-medium { background: var(--warning); } .badge-low { background: var(--success); }
+footer { padding-block: 1rem 2rem; color: var(--muted); }
+/* 3. Adaptación y accesibilidad. */
+@media (max-width: 767px) { .form-grid { grid-template-columns: 1fr; } nav { flex-direction: column; align-items: flex-start; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
