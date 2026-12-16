@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca UI | Patitas del Pacífico</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead"><div class="shell"><p class="eyebrow">PATITAS DEL PACÍFICO / SISTEMA DE DISEÑO</p><h1>Biblioteca de componentes</h1><p>Elementos reutilizables para el registro y seguimiento de rescates.</p><nav aria-label="Secciones"><a href="#paleta">Paleta</a><a href="#acciones">Botones</a><a href="#campos">Formularios</a><a href="#fichas">Tarjetas</a><a href="#estados">Alertas</a></nav></div></header>
+<main class="shell">
+<section id="paleta" class="panel"><h2>01. Identidad visual</h2><p>Los colores se personalizan desde las variables de style.css.</p><div class="swatches"><div><span class="swatch primary"></span>Primario</div><div><span class="swatch secondary"></span>Secundario</div><div><span class="swatch success"></span>Éxito</div><div><span class="swatch warning"></span>Advertencia</div><div><span class="swatch danger"></span>Peligro</div></div></section>
+<section id="acciones" class="panel"><h2>02. Acciones</h2><p>Prueba el cursor y la navegación mediante Tab para observar los estados.</p><div class="actions"><button class="btn btn-primary" type="button">Registrar rescate</button><button class="btn btn-secondary" type="button">Consultar casos</button><button class="btn btn-danger" type="button">Cancelar caso</button></div><p class="note">Botones de demostración; no modifican registros.</p></section>
+<section id="campos" class="panel"><h2>03. Campos de formulario</h2><form class="form-grid"><div><label for="nombre">Nombre provisional</label><input class="field" id="nombre" name="nombre" placeholder="Ej. Bruno"></div><div><label for="categoria">Categoría</label><select class="field" id="categoria" name="categoria"><option>Seleccione una categoría</option><option>Perros</option><option>Gatos</option><option>Fauna Silvestre</option></select></div><div><label for="lugar">Lugar del hallazgo</label><input class="field" id="lugar" name="lugar" placeholder="Sector o referencia"></div><div><label for="urgencia">Urgencia médica</label><select class="field" id="urgencia" name="urgencia"><option>Alta</option><option>Media</option><option>Baja</option></select></div><div class="actions"><button class="btn btn-secondary" type="reset">Limpiar campos</button></div></form></section>
+<section id="fichas" class="panel"><h2>04. Tarjetas de seguimiento</h2><p>Casos ficticios recuperados de la maquetación de la Unidad 2.</p><div class="cards"><article class="animal-card"><div class="card-top"><span>PA-101 · Perros</span><span class="badge badge-high">Alta</span></div><h3>Bruno</h3><p>En evaluación veterinaria</p></article><article class="animal-card"><div class="card-top"><span>PA-102 · Gatos</span><span class="badge badge-low">Baja</span></div><h3>Nube</h3><p>En hogar temporal</p></article><article class="animal-card"><div class="card-top"><span>PA-104 · Perros</span><span class="badge badge-medium">Media</span></div><h3>Canela</h3><p>En recuperación</p></article></div></section>
+<section id="estados" class="panel"><h2>05. Alertas de urgencia</h2><div class="actions"><span class="badge badge-high">Alta · Atención prioritaria</span><span class="badge badge-medium">Media · Seguimiento</span><span class="badge badge-low">Baja · Atención programada</span></div></section>
+</main><footer class="shell">Patitas del Pacífico · Actividad 5 · Ejemplo de UI Kit con HTML5 y CSS3.</footer>
+</body></html>
