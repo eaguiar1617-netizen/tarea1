@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="UI Kit de Patitas del Pacífico, sistema de rescate y adopción animal.">
+
+    <title>Patitas del Pacífico | UI Kit</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="#" class="logo">
+                <span class="logo-icon">♡</span>
+                <span>Patitas del Pacífico</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="#identidad">Identidad</a>
+                <a href="#componentes">Componentes</a>
+                <a href="#formulario">Formulario</a>
+                <a href="#animales">Adopciones</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- PRESENTACIÓN -->
+        <section class="hero">
+            <div class="container hero-content">
+
+                <div class="hero-text">
+                    <span class="eyebrow">UI KIT · SISTEMA DE DISEÑO</span>
+
+                    <h1>
+                        Cada patita merece
+                        <span>una nueva oportunidad.</span>
+                    </h1>
+
+                    <p>
+                        Una biblioteca de componentes reutilizables
+                        diseñada para facilitar la gestión de rescates,
+                        tratamientos y adopciones animales.
+                    </p>
+
+                    <a href="#componentes" class="btn btn-primary">
+                        Explorar componentes
+                    </a>
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="hero-circle">
+                        <span>♡</span>
+                    </div>
+                    <p>Rescatar · Cuidar · Adoptar</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- IDENTIDAD VISUAL -->
+        <section class="section" id="identidad">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">01 · IDENTIDAD VISUAL</span>
+                    <h2>Una identidad natural y cercana</h2>
+                    <p>
+                        Colores inspirados en la naturaleza,
+                        el cuidado y la esperanza.
+                    </p>
+                </div>
+
+                <div class="color-grid">
+
+                    <div class="color-card">
+                        <div class="color-box pearl"></div>
+                        <h3>Verde perlado</h3>
+                        <p>#DCE9DF</p>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-box sage"></div>
+                        <h3>Verde salvia</h3>
+                        <p>#A8C5AE</p>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-box primary"></div>
+                        <h3>Verde principal</h3>
+                        <p>#527D62</p>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-box dark"></div>
+                        <h3>Verde profundo</h3>
+                        <p>#315642</p>
+                    </div>
+
+                    <div class="color-card">
+                        <div class="color-box background"></div>
+                        <h3>Fondo natural</h3>
+                        <p>#F5F7F2</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTONES -->
+        <section class="section section-soft" id="componentes">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">02 · COMPONENTES</span>
+                    <h2>Botones reutilizables</h2>
+                    <p>
+                        Diferentes estilos para representar
+                        las acciones principales del sistema.
+                    </p>
+                </div>
+
+                <div class="component-panel">
+                    <div class="button-group">
+
+                        <button class="btn btn-primary">
+                            Registrar rescate
+                        </button>
+
+                        <button class="btn btn-secondary">
+                            Ver información
+                        </button>
+
+                        <button class="btn btn-danger">
+                            Eliminar registro
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FORMULARIO -->
+        <section class="section" id="formulario">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">03 · FORMULARIOS</span>
+                    <h2>Registro de un rescate</h2>
+                    <p>
+                        Campos sencillos y accesibles para
+                        registrar información de animales rescatados.
+                    </p>
+                </div>
+
+                <div class="form-panel">
+
+                    <form>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="nombre">Nombre del animal</label>
+                                <input
+                                    type="text"
+                                    id="nombre"
+                                    placeholder="Ej. Bruno"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="especie">Especie</label>
+                                <select id="especie">
+                                    <option value="">Seleccionar especie</option>
+                                    <option>Perro</option>
+                                    <option>Gato</option>
+                                    <option>Fauna silvestre</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="estado">Estado del animal</label>
+                                <select id="estado">
+                                    <option value="">Seleccionar estado</option>
+                                    <option>Rescatado</option>
+                                    <option>En tratamiento</option>
+                                    <option>En recuperación</option>
+                                    <option>Disponible para adopción</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="responsable">Responsable</label>
+                                <input
+                                    type="text"
+                                    id="responsable"
+                                    placeholder="Nombre del responsable"
+                                >
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="descripcion">Descripción del caso</label>
+                            <textarea
+                                id="descripcion"
+                                rows="4"
+                                placeholder="Describe brevemente la situación del animal..."
+                            ></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-primary">
+                            Guardar registro
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- TARJETAS DE ANIMALES -->
+        <section class="section section-soft" id="animales">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">04 · TARJETAS</span>
+                    <h2>Amigos que buscan un hogar</h2>
+                    <p>
+                        Componentes visuales para presentar
+                        animales disponibles para adopción.
+                    </p>
+                </div>
+
+                <div class="animal-grid">
+
+                    <article class="animal-card">
+                      <img
+    src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=700&q=80"
+    alt="Perro pequeño de mirada tierna"
+>
+
+                        <div class="animal-info">
+                            <span class="status status-green">Disponible</span>
+                            <h3>Bruno</h3>
+                            <p>Perro · 2 años</p>
+                            <p class="animal-description">
+                                Cariñoso, juguetón y busca una familia
+                                que le brinde mucho amor.
+                            </p>
+
+                            <a href="#formulario" class="btn btn-primary btn-full">
+                                Quiero adoptarlo
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card">
+                    <img
+    src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=80"
+    alt="Gato de pelaje suave"
+>
+
+                        <div class="animal-info">
+                            <span class="status status-green">Disponible</span>
+                            <h3>Nube</h3>
+                            <p>Gato · 1 año</p>
+                            <p class="animal-description">
+                                Tranquila, dulce y disfruta de los
+                                espacios cómodos y tranquilos.
+                            </p>
+
+                            <a href="#formulario" class="btn btn-primary btn-full">
+                                Quiero adoptarla
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="animal-card">
+                       <img
+    src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=700&q=80"
+    alt="Perro de aspecto amigable"
+>
+                        <div class="animal-info">
+                            <span class="status status-orange">En recuperación</span>
+                            <h3>Canela</h3>
+                            <p>Perro · 3 años</p>
+                            <p class="animal-description">
+                                Una compañera especial que pronto
+                                estará lista para encontrar su hogar.
+                            </p>
+
+                            <a href="#formulario" class="btn btn-secondary btn-full">
+                                Ver información
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ETIQUETAS -->
+        <section class="section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="eyebrow">05 · BADGES</span>
+                    <h2>Estados de los casos</h2>
+                    <p>
+                        Indicadores visuales para identificar
+                        rápidamente la situación de cada animal.
+                    </p>
+                </div>
+
+                <div class="component-panel badge-panel">
+                    <span class="status status-green">Disponible para adopción</span>
+                    <span class="status status-orange">En tratamiento</span>
+                    <span class="status status-red">Atención prioritaria</span>
+                    <span class="status status-gray">Caso cerrado</span>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="container footer-content">
+
+            <a href="#" class="logo footer-logo">
+                <span class="logo-icon">♡</span>
+                Patitas del Pacífico
+            </a>
+
+            <p>
+                Creado por Edwin Aguiar y Diana Quiroga
+            </p>
+
+            <span>© 2026 · Sistema de rescate y adopción animal</span>
+
+        </div>
+    </footer>
+
+</body>
+</html>
