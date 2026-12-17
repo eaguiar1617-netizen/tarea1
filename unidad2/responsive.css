@@ -1,36 +1,575 @@
-/* Extensión del UI Kit: distribución de las páginas de Unidad 2. */
-header nav ul { display:flex; flex-wrap:wrap; gap:.6rem; list-style:none; padding:0; margin:0; }
-header nav a { display:block; text-decoration:none; border-radius:.45rem; padding:.65rem 1rem; }
-header nav a[aria-current="page"] { background:var(--secondary); color:var(--ink); }
-header nav a:hover { text-decoration:underline; }
-main > * { min-width:0; }
-.summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-.summary > h2 { grid-column:1/-1; }
-.summary article { background:var(--background); }
-fieldset { min-width:0; margin:0 0 1rem; padding:1rem; border:1px solid var(--border); border-radius:var(--radius); }
-legend { font-weight:700; padding:0 .4rem; }
-fieldset p { margin:0; min-width:0; }
-.urgency-options { display:flex; flex-wrap:wrap; gap:1rem; }
-.urgency-options label { display:inline; }
-textarea.field { resize:vertical; max-width:100%; }
-.btn { display:inline-block; text-decoration:none; text-align:center; max-width:100%; white-space:normal; }
-table { width:100%; border-collapse:collapse; table-layout:fixed; overflow-wrap:anywhere; }
-caption { text-align:left; padding:.6rem 0; color:var(--muted); }
-th, td { text-align:left; padding:.8rem .5rem; border-bottom:1px solid var(--border); }
-thead { background:var(--background); }
-footer p { margin:.3rem 0; }
-@media (max-width: 1000px) { .summary { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media (max-width: 767px) {
-  header nav, header nav ul { flex-direction:column; align-items:stretch; width:100%; }
-  .summary, .form-grid { grid-template-columns:minmax(0,1fr); }
-  .actions { flex-direction:column; align-items:stretch; }
-  /* TODO: comprobar la tabla en 400 px y ajustar el diseño si es necesario. */
-  table, tbody, tbody tr { display:block; width:100%; }
-  caption { display:block; width:100%; overflow-wrap:normal; }
-  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  tbody tr { border:1px solid var(--border); border-radius:var(--radius); margin-bottom:.8rem; padding:.5rem; }
-  tbody th, tbody td { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); gap:.5rem; }
-  tbody th::before, tbody td::before { content:attr(data-label); font-weight:700; }
-  tbody td:last-child { border-bottom:0; }
-  .badge { justify-self:start; }
+
+/* =====================================================
+   PATITAS DEL PACÍFICO
+   UNIDAD 2 - DISEÑO RESPONSIVO
+   Integración con UI Kit
+===================================================== */
+
+
+/* =====================================================
+   1. CONFIGURACIÓN GENERAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font, "BW Quinta Pro", Georgia, serif);
+    color: var(--text, #35443A);
+    background: var(--background, #F5F7F2);
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    color: var(--primary, #527D62);
+    text-decoration: none;
+    transition: color .25s ease;
+}
+
+a:hover {
+    color: var(--dark, #315642);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--dark, #315642);
+    line-height: 1.25;
+    margin-top: 0;
+}
+
+p {
+    margin-top: 0;
+}
+
+
+/* =====================================================
+   2. ENCABEZADO Y NAVEGACIÓN
+===================================================== */
+
+.masthead {
+    width: 100%;
+    background: var(--white, #FFFFFF);
+    border-bottom: 1px solid var(--border, #DCE5DC);
+    box-shadow: 0 3px 12px rgba(49, 86, 66, .06);
+    padding: 18px 5%;
+}
+
+.masthead nav {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.masthead nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.masthead nav li {
+    margin: 0;
+}
+
+.masthead nav a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 30px;
+    color: var(--dark, #315642);
+    font-weight: 600;
+    transition: all .25s ease;
+}
+
+.masthead nav a:hover,
+.masthead nav a[aria-current="page"] {
+    background: var(--pearl, #DCE9DF);
+    color: var(--dark, #315642);
+}
+
+
+/* =====================================================
+   3. CONTENEDORES PRINCIPALES
+===================================================== */
+
+.shell {
+    width: min(1200px, 92%);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+main.shell {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+.panel {
+    background: var(--white, #FFFFFF);
+    padding: 28px;
+    margin-bottom: 28px;
+    border: 1px solid var(--border, #DCE5DC);
+    border-radius: var(--radius-large, 24px);
+    box-shadow: var(--shadow, 0 8px 25px rgba(49, 86, 66, .08));
+}
+
+
+/* =====================================================
+   4. SECCIÓN PRINCIPAL - PRESENTACIÓN
+===================================================== */
+
+main .hero {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 35px;
+    padding: 35px;
+    background: linear-gradient(
+        135deg,
+        var(--pearl, #DCE9DF),
+        var(--background, #F5F7F2)
+    );
+    overflow: hidden;
+}
+
+main .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 18px;
+}
+
+main .hero p {
+    font-size: 1.05rem;
+    margin-bottom: 20px;
+}
+
+main .hero img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: var(--radius-large, 24px);
+}
+
+
+/* =====================================================
+   5. TARJETAS DE ANIMALES
+===================================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.summary > h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+}
+
+.summary article,
+.animal-card {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--white, #FFFFFF);
+    border: 1px solid var(--border, #DCE5DC);
+    border-radius: var(--radius, 14px);
+    box-shadow: 0 5px 18px rgba(49, 86, 66, .07);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.summary article {
+    padding: 16px;
+}
+
+.summary article:hover,
+.animal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(49, 86, 66, .13);
+}
+
+.summary article img,
+.animal-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.summary article h3,
+.animal-card h3 {
+    color: var(--dark, #315642);
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   6. SECCIÓN DE PASOS E INFORMACIÓN
+===================================================== */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.steps-grid > * {
+    min-width: 0;
+    padding: 20px;
+    background: var(--background, #F5F7F2);
+    border: 1px solid var(--border, #DCE5DC);
+    border-radius: var(--radius, 14px);
+}
+
+.steps-grid h3 {
+    margin-bottom: 10px;
+}
+
+
+/* =====================================================
+   7. BOTONES
+===================================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 30px;
+    background: var(--primary, #527D62);
+    color: var(--white, #FFFFFF);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.btn:hover {
+    background: var(--dark, #315642);
+    color: var(--white, #FFFFFF);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--pearl, #DCE9DF);
+    color: var(--dark, #315642);
+}
+
+.btn-secondary:hover {
+    background: var(--sage, #A8C5AE);
+    color: var(--dark, #315642);
+}
+
+
+/* =====================================================
+   8. FORMULARIOS
+===================================================== */
+
+form {
+    width: 100%;
+}
+
+fieldset {
+    min-width: 0;
+    margin: 0 0 22px;
+    padding: 22px;
+    border: 1px solid var(--border, #DCE5DC);
+    border-radius: var(--radius, 14px);
+    background: var(--white, #FFFFFF);
+}
+
+legend {
+    padding: 0 10px;
+    color: var(--dark, #315642);
+    font-weight: bold;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--dark, #315642);
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border, #DCE5DC);
+    border-radius: 10px;
+    background: var(--white, #FFFFFF);
+    color: var(--text, #35443A);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--sage, #A8C5AE);
+    border-color: var(--primary, #527D62);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+
+/* =====================================================
+   9. TABLAS
+===================================================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white, #FFFFFF);
+}
+
+th,
+td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border, #DCE5DC);
+}
+
+th {
+    background: var(--pearl, #DCE9DF);
+    color: var(--dark, #315642);
+}
+
+tr:hover td {
+    background: var(--background, #F5F7F2);
+}
+
+
+/* =====================================================
+   10. ESTADOS Y ETIQUETAS
+===================================================== */
+
+.badge,
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--pearl, #DCE9DF);
+    color: var(--dark, #315642);
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.urgency {
+    color: var(--danger, #B95E5E);
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   11. PIE DE PÁGINA
+===================================================== */
+
+footer.shell {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 28px 5%;
+    background: var(--dark, #315642);
+    color: var(--white, #FFFFFF);
+    text-align: center;
+}
+
+footer.shell p {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+footer.shell a {
+    color: var(--pearl, #DCE9DF);
+}
+
+
+/* =====================================================
+   12. TABLETAS
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .shell {
+        width: 94%;
+    }
+
+    main .hero {
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        padding: 25px;
+    }
+
+    .summary,
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =====================================================
+   13. CELULARES
+===================================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .shell {
+        width: 94%;
+    }
+
+    .masthead {
+        padding: 12px 3%;
+    }
+
+    .masthead nav ul {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .masthead nav a {
+        width: 100%;
+        text-align: center;
+        padding: 9px 15px;
+    }
+
+    main.shell {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .panel {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    main .hero {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 18px;
+    }
+
+    main .hero h1 {
+        font-size: 2rem;
+    }
+
+    main .hero img {
+        height: 230px;
+    }
+
+    .summary,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary article img,
+    .animal-card img {
+        height: 220px;
+    }
+
+    fieldset {
+        padding: 15px;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 8px;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    footer.shell {
+        padding: 22px 5%;
+    }
+
+}
+
+
+/* =====================================================
+   14. PANTALLAS MUY PEQUEÑAS
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .panel {
+        padding: 14px;
+    }
+
+    main .hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .summary article img,
+    .animal-card img {
+        height: 180px;
+    }
+
+}
+/* IMÁGENES EXTERNAS */
+
+main .hero img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.summary .animal-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    main .hero img {
+        height: 230px;
+    }
+
+    .summary .animal-card img {
+        height: 220px;
+    }
 }
